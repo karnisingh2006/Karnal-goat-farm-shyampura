@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karnal Goat Farm</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #0e0e0e;
+      color: #f8f8f8;
+    }
+    header {
+      background-color: #1b1b1b;
+      color: gold;
+      text-align: center;
+      padding: 20px 0;
+      font-size: 1.8rem;
+      letter-spacing: 1px;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      background-color: #111;
+      padding: 10px 0;
+    }
+    nav a {
+      color: gold;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    .hero {
+      text-align: center;
+      padding: 50px 20px;
+      background: linear-gradient(to bottom right, #222, #111);
+    }
+    .hero h1 {
+      color: gold;
+      font-size: 2.5rem;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      color: #ddd;
+    }
+    .section {
+      padding: 40px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+    .section h2 {
+      color: gold;
+      border-bottom: 2px solid gold;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+    .goat-card {
+      background-color: #1b1b1b;
+      border: 1px solid #333;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .goat-card img {
+      width: 120px;
+      height: 120px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 2px solid gold;
+    }
+    .goat-card h3 {
+      color: gold;
+      margin: 0 0 10px 0;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #111;
+      color: #bbb;
+      font-size: 0.9rem;
+    }
+    .lang-toggle {
+      position: fixed;
+      bottom: 15px;
+      right: 15px;
+      background: gold;
+      color: #111;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    input, button {
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+      margin: 5px 0;
+    }
+    button {
+      background: gold;
+      color: #111;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .gallery img {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      margin: 10px;
+      border-radius: 10px;
+      border: 2px solid gold;
+    }
+  </style>
+</head>
+<body>
+  <header>Karnal Goat Farm</header>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#records">Goat Records</a>
+    <a href="#weight">Weight</a>
+    <a href="#feed">Feed</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#reports">Reports</a>
+  </nav>
+
+  <section class="hero" id="home">
+    <h1>Healthy Goats, Better Profits</h1>
+    <p>Manage your goats, feed, and health easily — Karnal Goat Farm's smart system.</p>
+  </section>
+
+  <section class="section" id="records">
+    <h2>Goat Records</h2>
+    <div class="goat-card">
+      <img src="https://via.placeholder.com/120" alt="Goat Photo" />
+      <div>
+        <h3>Goat ID: #001</h3>
+        <p>Breed: Sirohi<br>Age: 2 Years<br>Weight: 42 kg</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="weight">
+    <h2>Weight Tracking</h2>
+    <p>Enter Goat Weight Record:</p>
+    <input type="text" id="goatId" placeholder="Goat ID">
+    <input type="number" id="goatWeight" placeholder="Weight (kg)">
+    <button onclick="saveWeight()">Save</button>
+    <h3>Saved Records:</h3>
+    <ul id="weightList"></ul>
+  </section>
+
+  <section class="section" id="feed">
+    <h2>Feed & Health</h2>
+    <p>Log daily feed, monitor vaccination, and get automatic reminders for care.</p>
+  </section>
+
+  <section class="section" id="gallery">
+    <h2>Photo Gallery</h2>
+    <input type="file" id="photoUpload" accept="image/*">
+    <button onclick="uploadPhoto()">Upload</button>
+    <div class="gallery" id="galleryContainer"></div>
+  </section>
+
+  <section class="section" id="reports">
+    <h2>Reports</h2>
+    <p>View monthly expense, profit and health performance of your farm.</p>
+  </section>
+
+  <footer>
+    &copy; 2025 Karnal Goat Farm | Designed by Monu 🐐
+  </footer>
+
+  <button class="lang-toggle">A / A</button>
+
+  <script>
+    function saveWeight() {
+      const id = document.getElementById('goatId').value;
+      const weight = document.getElementById('goatWeight').value;
+      if (id && weight) {
+        let records = JSON.parse(localStorage.getItem('weightRecords')) || [];
+        records.push({ id, weight });
+        localStorage.setItem('weightRecords', JSON.stringify(records));
+        displayWeights();
+      }
+    }
+
+    function displayWeights() {
+      const list = document.getElementById('weightList');
+      list.innerHTML = '';
+      const records = JSON.parse(localStorage.getItem('weightRecords')) || [];
+      records.forEach(r => {
+        const li = document.createElement('li');
+        li.textContent = `Goat ${r.id}: ${r.weight} kg`;
+        list.appendChild(li);
+      });
+    }
+
+    function uploadPhoto() {
+      const fileInput = document.getElementById('photoUpload');
+      const gallery = document.getElementById('galleryContainer');
+      const file = fileInput.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const img = document.createElement('img');
+          img.src = e.target.result;
+          gallery.appendChild(img);
+          savePhoto(e.target.result);
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function savePhoto(photoData) {
+      let photos = JSON.parse(localStorage.getItem('goatPhotos')) || [];
+      photos.push(photoData);
+      localStorage.setItem('goatPhotos', JSON.stringify(photos));
+    }
+
+    function loadPhotos() {
+      const photos = JSON.parse(localStorage.getItem('goatPhotos')) || [];
+      const gallery = document.getElementById('galleryContainer');
+      photos.forEach(src => {
+        const img = document.createElement('img');
+        img.src = src;
+        gallery.appendChild(img);
+      });
+    }
+
+    window.onload = function() {
+      displayWeights();
+      loadPhotos();
+    };
+  </script>
+</body>
+</html>
